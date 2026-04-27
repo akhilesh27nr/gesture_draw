@@ -1,0 +1,117 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Gesture Draw — Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# All tuneable parameters live here.  Change values, restart the app.
+
+canvas:
+  width: 1280
+  height: 720
+
+camera:
+  index: 0
+  frame_width: 640
+  frame_height: 480
+  fps: 30
+  buffer_size: 1
+  codec: "MJPG"
+
+model:
+  path: "hand_landmarker.task"
+  url: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+  num_hands: 1
+  min_detection_confidence: 0.50
+  min_tracking_confidence: 0.45
+
+gesture:
+  pinch_threshold: 58
+  vote_window: 6
+  vote_need: 4
+
+drawing:
+  min_thickness: 1
+  max_thickness: 1
+  erase_radius: 35
+  erase_radius_min: 10
+  erase_radius_max: 120
+  erase_radius_step: 5
+  min_draw_dist: 3           # minimum pixel movement to register a point
+  max_draw_dist: 80
+  spark_interval: 8
+  sparks_per_spawn: 5
+  spline_steps: 8
+  glow_offset: 3             # outer glow halo width
+  mid_offset: 1              # saturated mid layer width
+
+smoothing:
+  alpha_fast: 0.65           # tracking alpha for slow moves (tighter)
+  alpha_slow: 0.30           # tracking alpha for fast moves (smoother)
+  velocity_threshold: 25     # speed threshold to switch alphas
+
+colors:
+  # BGR format — 10 neon palettes
+  cyan:
+    core: [255, 255, 220]
+    mid:  [255, 240,   0]
+    glow: [ 90,  70,   0]
+  pink:
+    core: [255, 210, 255]
+    mid:  [120,   0, 255]
+    glow: [ 40,   0, 100]
+  yellow:
+    core: [180, 255, 255]
+    mid:  [  0, 220, 255]
+    glow: [  0,  60,  90]
+  green:
+    core: [200, 255, 200]
+    mid:  [  0, 255,   0]
+    glow: [  0,  80,   0]
+  red:
+    core: [200, 200, 255]
+    mid:  [  0,   0, 255]
+    glow: [  0,   0, 100]
+  purple:
+    core: [255, 200, 240]
+    mid:  [200,   0, 200]
+    glow: [ 60,   0,  60]
+  orange:
+    core: [180, 240, 255]
+    mid:  [  0, 140, 255]
+    glow: [  0,  40,  90]
+  white:
+    core: [255, 255, 255]
+    mid:  [200, 200, 200]
+    glow: [ 60,  60,  60]
+  blue:
+    core: [255, 220, 200]
+    mid:  [255,  50,   0]
+    glow: [100,  15,   0]
+  lime:
+    core: [200, 255, 230]
+    mid:  [  0, 255, 128]
+    glow: [  0,  80,  40]
+  active: "cyan"
+
+performance:
+  frame_skip: 1          # process every Nth frame (1 = no skip)
+  bloom_kernel_size: 15
+  bloom_sigma: 5
+  stroke_cache: true     # cache rendered strokes as images
+
+shape_recognition:
+  enabled: false               # disabled — raw strokes only
+  circle_tolerance: 0.20
+  line_tolerance: 0.02
+  rect_tolerance: 0.15
+  min_points: 10
+
+ui:
+  show_skeleton: true
+  show_hud: true
+
+logging:
+  level: "INFO"                 # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: null                    # null = stdout only; set path for file log
+
+save:
+  default_dir: "saved"
+  image_format: "png"
